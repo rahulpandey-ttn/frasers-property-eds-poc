@@ -22,7 +22,7 @@
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-image: url("./contactussup.svg");
+    background-image: url("/svgs/contactussup.svg");
     background-repeat: no-repeat;
     background-position: left top;
     background-size: 100% 100%;
