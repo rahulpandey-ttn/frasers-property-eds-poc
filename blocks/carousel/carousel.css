@@ -1,71 +1,244 @@
-.carousel .carousel-slide {
-    position: relative;
-    min-height: min(65vw, 560px);
-    display: flex;
-    align-items: flex-end;
+/* Hero masthead — maps mastheadimage / redg-homepage / image-v2-masthead */
+
+.carousel-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+/* Red bottom supergraphic (AEM .redg-homepage-red-supergraphics .redg-homepage::after) */
+.carousel-wrapper:has(.carousel.hero.block)::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% + 5px);
+  height: 240px;
+  z-index: 3;
+  pointer-events: none;
+  background: url('/pngs/supergraphics.png') bottom / 100% 100% no-repeat;
+}
+
+.carousel-wrapper .carousel.hero.block {
+  position: relative;
+  width: 100%;
+  min-height: 600px;
+  height: 600px;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+/* Full-width slides (fix narrow ~699px items when Owl is configured for 1-up) */
+.carousel-wrapper .carousel.hero.block .owl-carousel,
+.carousel-wrapper .carousel.hero.block .owl-stage-outer,
+.carousel-wrapper .carousel.hero.block .owl-stage,
+.carousel-wrapper .carousel.hero.block .owl-item {
+  height: 600px;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-item {
+  width: 100% !important; /* JS should also use items:1 + full width */
+}
+
+.carousel-wrapper .carousel.hero.block .item.carousel-slide {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 600px;
+  overflow: hidden;
+}
+
+/* Image layer */
+.carousel-wrapper .carousel.hero.block .carousel-slide-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.carousel-wrapper .carousel.hero.block .carousel-slide-image picture,
+.carousel-wrapper .carousel.hero.block .carousel-slide-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Gradient overlay (AEM .newbanner__overlay) */
+.carousel-wrapper .carousel.hero.block .item.carousel-slide::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+  pointer-events: none;
+}
+
+/* Content overlay (AEM .newbannerv2-content-wrapper) */
+.carousel-wrapper .carousel.hero.block .carousel-slide-content {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: 144px;
+  transform: translateX(-50%);
+  width: min(var(--content-width-lg, 1280px), calc(100% - 40px));
+  max-width: 552px;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Heading (AEM .redg-homepage .newheading) */
+.carousel-wrapper .carousel.hero.block .carousel-slide-content h2 {
+  color: #fff;
+  font-size: 30px;
+  font-weight: 350;
+  line-height: 38px;
+  letter-spacing: -1px;
+  margin: 16px 0 20px;
+  padding-top: 21px;
+  position: relative;
+}
+
+/* Red accent line (AEM .line.red-line:before ~ 80×5) */
+.carousel-wrapper .carousel.hero.block .carousel-slide-content h2::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 80px;
+  height: 5px;
+  background: var(--red-color, #ed1c24);
+}
+
+.carousel-wrapper .carousel.hero.block .carousel-slide-content h2 strong,
+.carousel-wrapper .carousel.hero.block .carousel-slide-content h2 b {
+  font-weight: 700;
+}
+
+.carousel-wrapper .carousel.hero.block .carousel-slide-content p {
+  margin: 0;
+}
+
+/* CTA (AEM .newcrowselbtn / .banner-btn-white) */
+.carousel-wrapper .carousel.hero.block .carousel-slide-content p a {
+  display: inline-block;
+  margin-top: 16px;
+  min-width: 140px;
+  max-width: fit-content;
+  padding: 16px 24px;
+  background: #fff;
+  color: var(--crimson-v2, #ab2328);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+  text-decoration: none;
+  border: none;
+  box-sizing: border-box;
+}
+
+.carousel-wrapper .carousel.hero.block .carousel-slide-content p a:hover {
+  background: #fff;
+  color: var(--crimson-v2, #ab2328);
+}
+
+/* Dots (AEM .redg-homepage .owl-dots — top, not bottom) */
+.carousel-wrapper .carousel.hero.block .owl-dots {
+  position: absolute;
+  z-index: 4;
+  top: 143px;
+  bottom: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(var(--content-width-lg, 1280px), calc(100% - 40px));
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-dot {
+  background: transparent !important;
+  padding: 2px !important;
+  margin: 0 !important;
+  width: auto;
+  height: auto;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-dot span {
+  display: inline-block;
+  width: 20px;
+  height: 2px;
+  background: #fff;
+  opacity: 0.5;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-dot.active span {
+  height: 2px;
+  background: var(--red-color, #ed1c24);
+  opacity: 1;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-dot:hover span {
+  height: 4px;
+}
+
+/* Homepage masthead often relies on dots only */
+.carousel-wrapper .carousel.hero.block .owl-nav {
+  display: none;
+}
+
+/* ——— Responsive (AEM homepage.css ≤834px) ——— */
+@media (max-width: 834px) {
+  .carousel-wrapper .carousel.hero.block,
+  .carousel-wrapper .carousel.hero.block .owl-carousel,
+  .carousel-wrapper .carousel.hero.block .owl-item,
+  .carousel-wrapper .carousel.hero.block .item.carousel-slide {
+    height: auto;
+    min-height: 400px;
+    max-height: calc(100vh - 72px);
   }
-  
-  .carousel .carousel-slide-image picture {
-    position: absolute;
-    inset: 0;
-    z-index: 0;
+
+  .carousel-wrapper .carousel.hero.block .carousel-slide-content {
+    top: 72px;
+    width: calc(100% - 40px);
+    max-width: none;
   }
-  
-  .carousel .carousel-slide-image picture > img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+
+  .carousel-wrapper .carousel.hero.block .carousel-slide-content h2 {
+    font-size: 20px;
+    line-height: 28px;
   }
-  
-  .carousel .carousel-slide-content {
-    position: relative;
-    z-index: 1;
-    margin: 48px;
-    padding: 24px 32px;
-    color: #fff;
-    background-color: rgb(18 35 58);
-    max-width: 580px;
+
+  .carousel-wrapper .carousel.hero.block .owl-dots {
+    top: 72px;
+    left: 20px;
+    transform: none;
+    width: max-content;
+    justify-content: center;
   }
-  
-  .carousel .carousel-slide-content a {
-    color: #fff;
-    text-decoration: underline;
+
+  .carousel-wrapper:has(.carousel.hero.block)::after {
+    min-height: 180px;
+    height: auto;
+    background-position: bottom center;
   }
-  
-  /* Position Owl Carousel prev/next arrows over the banner */
-  .carousel .owl-nav {
-    position: absolute;
-    top: 50%;
-    left: 16px;
-    right: 16px;
-    transform: translateY(-50%);
-    display: flex;
-    justify-content: space-between;
-    pointer-events: none;
-    margin-top: 0;
+}
+
+@media (min-width: 835px) and (max-width: 1023px) {
+  .carousel-wrapper .carousel.hero.block,
+  .carousel-wrapper .carousel.hero.block .item.carousel-slide {
+    min-height: 600px;
+    height: 600px;
   }
-  
-  .carousel .owl-nav button.owl-prev,
-  .carousel .owl-nav button.owl-next {
-    pointer-events: auto;
-    width: 44px;
-    height: 44px;
-    border-radius: 50%;
-    background: rgb(18 35 58) !important;
-    color: #fff !important;
-    font-size: 28px !important;
-    line-height: 1 !important;
+}
+
+@media (min-width: 1360px) {
+  .carousel-wrapper .carousel.hero.block .carousel-slide-content,
+  .carousel-wrapper .carousel.hero.block .owl-dots {
+    width: var(--content-width-lg, 1280px);
   }
-  
-  .carousel .owl-nav button.owl-prev:hover,
-  .carousel .owl-nav button.owl-next:hover {
-    background: rgb(18 35 58) !important;
-  }
-  
-  /* Style Owl dots */
-  .carousel .owl-dots {
-    position: relative;
-    padding: 12px 0;
-    background-color: #f4f5f7;
-    margin-top: 0 !important;
-  }
+}
