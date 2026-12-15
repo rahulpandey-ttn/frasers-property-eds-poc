@@ -1,0 +1,81 @@
+/* Minimal EDS scaffold — extend with full AEM-mapped rules from Carousel-news-events.css */
+
+.section.carousel-news-events--pearl,
+.carousel-news-events-wrapper:has(.grid-news-events-v2) {
+  background-color: #ededee;
+}
+
+.carousel-news-events.block.carousel-news-events-v2 .carousel-tiles-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+@media (max-width: 900px) {
+  .carousel-news-events.block.carousel-news-events-v2 .carousel-tiles-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+.carousel-news-events.block .frasernews__cardhead {
+  max-height: 277px;
+  overflow: hidden;
+}
+
+.carousel-news-events.block .frasernews__cardhead img {
+  width: 100%;
+  height: 277px;
+  object-fit: cover;
+  display: block;
+}
+
+.carousel-news-events.block .frasernews__carddesc p {
+  font-size: 16px;
+  line-height: 24px;
+  margin: 16px 0 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.carousel-news-events.block .frasernews__carddesc a {
+  color: #000;
+  text-decoration: none;
+}
+
+.carousel-news-events.block .cardbody-date-varient-v2 {
+  position: relative;
+  margin-top: 12px;
+  min-height: 24px;
+}
+
+.carousel-news-events.block .frasernews__carddate {
+  font-size: 14px;
+}
+
+.carousel-news-events.block .article-category-v2 {
+  position: absolute;
+  left: 103px;
+  bottom: 0;
+  border-left: 1px solid #817979;
+  padding-left: 15px;
+  font-size: 14px;
+}
+
+.section.carousel-news-events-container h2 {
+  max-width: 1280px;
+  margin: 40px auto 40px;
+  padding: 0 20px;
+  font-size: 32px;
+  line-height: 40px;
+  letter-spacing: -0.01em;
+  font-weight: 350;
+}
+
+.grid-news-events-v2 .owl-nav {
+  display: none;
+}
