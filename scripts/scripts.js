@@ -3,6 +3,7 @@ import {
   loadFooter,
   decorateIcons,
   decorateSections,
+  decorateBlock,
   decorateBlocks,
   decorateTemplateAndTheme,
   waitForFirstImage,
@@ -71,6 +72,22 @@ function buildWidgetAutoBlocks(main) {
       link.replaceWith(widgetBlock);
     }
   });
+}
+
+/**
+ * Homepage intro copy ships as default content; promote to intro block for styling.
+ * @param {Element} main The container element
+ */
+function buildIntroAutoBlock(main) {
+  const heading = main.querySelector('h2#we-are-frasers-property');
+  if (!heading || heading.closest('.intro')) return;
+  const wrapper = heading.closest('.default-content-wrapper');
+  const section = wrapper?.closest('.section');
+  if (!section || !wrapper) return;
+
+  const intro = buildBlock('intro', { elems: [wrapper] });
+  section.append(intro);
+  decorateBlock(intro);
 }
 
 /**
@@ -151,6 +168,7 @@ export function decorateMain(main) {
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
+  buildIntroAutoBlock(main);
   decorateBlocks(main);
   decorateButtons(main);
 }
