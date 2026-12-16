@@ -3,30 +3,37 @@
 .carousel-wrapper {
   position: relative;
   width: 100%;
-}
-
-/* Red bottom supergraphic (AEM .redg-homepage-red-supergraphics .redg-homepage::after) */
-.carousel-wrapper:has(.carousel.hero.block)::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: calc(100% + 5px);
-  height: 240px;
-  z-index: 2;
-  pointer-events: none;
-  background: url('/pngs/supergraphics.png') bottom / 100% 100% no-repeat;
+  --carousel-band: min(var(--content-width-lg, 1280px), calc(100% - 40px));
+  --carousel-inset: max(20px, calc(50% - var(--carousel-band) / 2));
 }
 
 .carousel-wrapper .carousel.hero.block {
   position: relative;
-  z-index: 3;
   width: 100%;
   min-height: 600px;
   height: 600px;
   overflow: hidden;
   margin: 0;
   padding: 0;
+}
+
+/* Red bottom supergraphic — on block so it sits over image, under copy */
+.carousel-wrapper .carousel.hero.block::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc(100% + 5px);
+  height: 240px;
+  z-index: 3;
+  pointer-events: none;
+  background: url('/pngs/supergraphics.png') bottom / 100% 100% no-repeat;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
 }
 
 /* Full-width slides (fix narrow ~699px items when Owl is configured for 1-up) */
@@ -37,16 +44,22 @@
   height: 600px;
 }
 
-.carousel-wrapper .carousel.hero.block .owl-item {
-  width: 100% !important; /* JS should also use items:1 + full width */
-}
-
 .carousel-wrapper .carousel.hero.block .item.carousel-slide {
   position: relative;
   display: block;
   width: 100%;
   height: 600px;
   overflow: hidden;
+}
+
+/* Let Owl set pixel widths on items — do not use width:% on .owl-item (parent is .owl-stage). */
+.carousel-wrapper .carousel.hero.block .owl-item {
+  float: left;
+}
+
+.carousel-wrapper .carousel.hero.block .owl-item .carousel-slide-content {
+  opacity: 1;
+  visibility: visible;
 }
 
 /* Image layer */
@@ -93,15 +106,17 @@
 .carousel-wrapper .carousel.hero.block .carousel-slide-content {
   position: absolute;
   z-index: 4;
-  left: 50%;
   top: 118px;
-  transform: translateX(-50%);
-  width: min(var(--content-width-lg, 1280px), calc(100% - 40px));
-  max-width: none;
+  left: var(--carousel-inset);
+  right: 20px;
+  width: auto;
+  max-width: 552px;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
   text-align: left;
+  transform: none;
+  pointer-events: auto;
 }
 
 /* Heading (AEM .redg-homepage .newheading) */
@@ -114,7 +129,6 @@
   margin: 16px 0 20px;
   padding-top: 21px;
   position: relative;
-  max-width: 552px;
 }
 
 /* Red accent line (AEM .line.red-line:before ~ 80×5) */
@@ -135,7 +149,6 @@
 
 .carousel-wrapper .carousel.hero.block .carousel-slide-content p {
   margin: 0;
-  max-width: 552px;
 }
 
 /* CTA (AEM .newcrowselbtn / .banner-btn-white) */
@@ -164,12 +177,13 @@
 /* Dots (AEM .redg-homepage .owl-dots — above heading, left-aligned in content band) */
 .carousel-wrapper .carousel.hero.block .owl-dots {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   top: 88px;
   bottom: auto;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(var(--content-width-lg, 1280px), calc(100% - 40px));
+  left: var(--carousel-inset);
+  transform: none;
+  width: auto;
+  max-width: var(--carousel-band);
   display: flex;
   justify-content: flex-start;
   align-items: flex-end;
@@ -228,8 +242,8 @@
   .carousel-wrapper .carousel.hero.block .carousel-slide-content {
     top: 96px;
     left: 20px;
-    transform: none;
-    width: calc(100% - 40px);
+    right: 20px;
+    width: auto;
     max-width: none;
   }
 
@@ -247,10 +261,10 @@
     justify-content: flex-start;
   }
 
-  .carousel-wrapper:has(.carousel.hero.block)::after {
-    min-height: 180px;
-    height: auto;
+  .carousel-wrapper .carousel.hero.block::after {
+    height: 180px;
     background-position: bottom center;
+    background-size: 100% 100%;
   }
 }
 
@@ -263,8 +277,7 @@
 }
 
 @media (min-width: 1360px) {
-  .carousel-wrapper .carousel.hero.block .carousel-slide-content,
-  .carousel-wrapper .carousel.hero.block .owl-dots {
-    width: var(--content-width-lg, 1280px);
+  .carousel-wrapper {
+    --carousel-inset: calc(50% - var(--content-width-lg, 1280px) / 2);
   }
 }

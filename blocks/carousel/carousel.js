@@ -21,13 +21,19 @@ export default async function decorate(block) {
     slide.classList.add('item', 'carousel-slide');
 
     const cols = [...row.children];
-    if (cols[0]) {
-      cols[0].classList.add('carousel-slide-image');
-      slide.append(cols[0]);
+    const imageCol = cols.find((col) => col.querySelector('picture, img'))
+      || cols[0];
+    const contentCol = cols.find((col) => col !== imageCol
+      && col.querySelector('h1, h2, h3, h4, h5, h6, p, a'))
+      || cols[1];
+
+    if (imageCol) {
+      imageCol.classList.add('carousel-slide-image');
+      slide.append(imageCol);
     }
-    if (cols[1]) {
-      cols[1].classList.add('carousel-slide-content');
-      slide.append(cols[1]);
+    if (contentCol) {
+      contentCol.classList.add('carousel-slide-content');
+      slide.append(contentCol);
     }
 
     owlWrapper.append(slide);
@@ -38,6 +44,15 @@ export default async function decorate(block) {
 
   // 3. Initialize Owl Carousel
   const $owl = window.jQuery(owlWrapper);
+  const syncSlideWidths = () => {
+    const outer = owlWrapper.querySelector('.owl-stage-outer');
+    if (!outer) return;
+    const w = outer.getBoundingClientRect().width;
+    if (!w) return;
+    $owl.find('.owl-item').width(w);
+    $owl.trigger('refresh.owl.carousel');
+  };
+
   $owl.owlCarousel({
     items: 1,
     loop: true,
@@ -48,16 +63,13 @@ export default async function decorate(block) {
     autoplayHoverPause: true,
     smartSpeed: 600,
     navText: ['&#8249;', '&#8250;'],
-    onInitialized() {
-      $owl.trigger('refresh.owl.carousel');
-    },
+    onInitialized: syncSlideWidths,
+    onResized: syncSlideWidths,
   });
 
   let resizeTimer;
   window.addEventListener('resize', () => {
     window.clearTimeout(resizeTimer);
-    resizeTimer = window.setTimeout(() => {
-      $owl.trigger('refresh.owl.carousel');
-    }, 150);
+    resizeTimer = window.setTimeout(syncSlideWidths, 150);
   });
 }
