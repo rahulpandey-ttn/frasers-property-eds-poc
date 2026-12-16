@@ -13,13 +13,14 @@
   bottom: 0;
   width: calc(100% + 5px);
   height: 240px;
-  z-index: 3;
+  z-index: 2;
   pointer-events: none;
   background: url('/pngs/supergraphics.png') bottom / 100% 100% no-repeat;
 }
 
 .carousel-wrapper .carousel.hero.block {
   position: relative;
+  z-index: 3;
   width: 100%;
   min-height: 600px;
   height: 600px;
@@ -55,37 +56,52 @@
   z-index: 0;
 }
 
-.carousel-wrapper .carousel.hero.block .carousel-slide-image picture,
+.carousel-wrapper .carousel.hero.block .carousel-slide-image picture {
+  position: relative;
+  z-index: auto;
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+
 .carousel-wrapper .carousel.hero.block .carousel-slide-image img {
   display: block;
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
-  object-position: center;
+  object-position: center center;
 }
 
-/* Gradient overlay (AEM .newbanner__overlay) */
+/* Gradient overlay (AEM .newbanner__overlay — dark left for legibility) */
 .carousel-wrapper .carousel.hero.block .item.carousel-slide::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: 1;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.8) 100%);
+  background: linear-gradient(
+    90deg,
+    rgb(0 37 73 / 88%) 0%,
+    rgb(0 37 73 / 45%) 38%,
+    rgb(0 0 0 / 0%) 68%
+  );
   pointer-events: none;
 }
 
 /* Content overlay (AEM .newbannerv2-content-wrapper) */
 .carousel-wrapper .carousel.hero.block .carousel-slide-content {
   position: absolute;
-  z-index: 2;
+  z-index: 4;
   left: 50%;
-  top: 144px;
+  top: 118px;
   transform: translateX(-50%);
   width: min(var(--content-width-lg, 1280px), calc(100% - 40px));
-  max-width: 552px;
+  max-width: none;
   margin: 0;
   padding: 0;
   box-sizing: border-box;
+  text-align: left;
 }
 
 /* Heading (AEM .redg-homepage .newheading) */
@@ -98,6 +114,7 @@
   margin: 16px 0 20px;
   padding-top: 21px;
   position: relative;
+  max-width: 552px;
 }
 
 /* Red accent line (AEM .line.red-line:before ~ 80×5) */
@@ -118,6 +135,7 @@
 
 .carousel-wrapper .carousel.hero.block .carousel-slide-content p {
   margin: 0;
+  max-width: 552px;
 }
 
 /* CTA (AEM .newcrowselbtn / .banner-btn-white) */
@@ -143,11 +161,11 @@
   color: var(--crimson-v2, #ab2328);
 }
 
-/* Dots (AEM .redg-homepage .owl-dots — top, not bottom) */
+/* Dots (AEM .redg-homepage .owl-dots — above heading, left-aligned in content band) */
 .carousel-wrapper .carousel.hero.block .owl-dots {
   position: absolute;
   z-index: 4;
-  top: 143px;
+  top: 88px;
   bottom: auto;
   left: 50%;
   transform: translateX(-50%);
@@ -202,8 +220,15 @@
     max-height: calc(100vh - 72px);
   }
 
+  .carousel-wrapper .carousel.hero.block .owl-stage-outer,
+  .carousel-wrapper .carousel.hero.block .owl-carousel {
+    min-height: 400px;
+  }
+
   .carousel-wrapper .carousel.hero.block .carousel-slide-content {
-    top: 72px;
+    top: 96px;
+    left: 20px;
+    transform: none;
     width: calc(100% - 40px);
     max-width: none;
   }
@@ -211,14 +236,15 @@
   .carousel-wrapper .carousel.hero.block .carousel-slide-content h2 {
     font-size: 20px;
     line-height: 28px;
+    max-width: none;
   }
 
   .carousel-wrapper .carousel.hero.block .owl-dots {
-    top: 72px;
+    top: 56px;
     left: 20px;
     transform: none;
     width: max-content;
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .carousel-wrapper:has(.carousel.hero.block)::after {

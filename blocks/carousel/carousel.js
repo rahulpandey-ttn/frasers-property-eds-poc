@@ -37,7 +37,8 @@ export default async function decorate(block) {
   block.append(owlWrapper);
 
   // 3. Initialize Owl Carousel
-  window.jQuery(owlWrapper).owlCarousel({
+  const $owl = window.jQuery(owlWrapper);
+  $owl.owlCarousel({
     items: 1,
     loop: true,
     nav: true,
@@ -47,5 +48,16 @@ export default async function decorate(block) {
     autoplayHoverPause: true,
     smartSpeed: 600,
     navText: ['&#8249;', '&#8250;'],
+    onInitialized() {
+      $owl.trigger('refresh.owl.carousel');
+    },
+  });
+
+  let resizeTimer;
+  window.addEventListener('resize', () => {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      $owl.trigger('refresh.owl.carousel');
+    }, 150);
   });
 }
