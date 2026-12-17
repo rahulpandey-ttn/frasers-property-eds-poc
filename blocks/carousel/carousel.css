@@ -132,7 +132,7 @@
 }
 
 /* Red accent line (AEM .line.red-line:before ~ 80×5) */
-.carousel-wrapper .carousel.hero.block .carousel-slide-content h2::before {
+/*.carousel-wrapper .carousel.hero.block .carousel-slide-content h2::before {
   content: '';
   position: absolute;
   top: 0;
@@ -140,7 +140,7 @@
   width: 80px;
   height: 5px;
   background: var(--red-color, #ed1c24);
-}
+}*/
 
 .carousel-wrapper .carousel.hero.block .carousel-slide-content h2 strong,
 .carousel-wrapper .carousel.hero.block .carousel-slide-content h2 b {
