@@ -335,3 +335,13 @@ main .section.carousel-container > div {
   max-width: unset;
   padding: 0;
 }
+
+main .section.home-banner-video-container {
+  margin: 0;
+  padding: 0;
+}
+
+main .section.home-banner-video-container > div {
+  max-width: unset;
+  padding: 0;
+}
