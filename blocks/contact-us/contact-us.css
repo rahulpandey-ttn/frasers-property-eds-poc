@@ -1,0 +1,163 @@
+/* blocks/contact-us/contact-us.css — Frasers Contact Us v1 + Supergraphics */
+
+/* Optional outer wrapper: full width */
+.contact-us-wrapper {
+    width: 100%;
+  }
+  
+  /* Block shell — crimson band (AEM bg--crimson-v2) */
+  .contact-us.block.contact-us-v1 {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--crimson-color-v2, #ab2328);
+    color: #fff;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* Wave overlay */
+  .contact-us.block.contact-us-v1.contact-us-supergraphics-v1::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background-image: url("/svgs/contactussup.svg");
+    background-repeat: no-repeat;
+    background-position: left top;
+    background-size: 100% 100%;
+  }
+  
+  /* Inner content — AEM inner container + row layout */
+  .contact-us.block.contact-us-v1 > div {
+    position: relative;
+    z-index: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--content-width-lg, 1280px);
+    margin: 0 auto;
+    padding: 120px 15px;
+  }
+  
+  .contact-us.block.contact-us-v1 > div > div {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 24px;
+    width: 100%;
+  }
+  
+  /* Heading */
+  .contact-us.block.contact-us-v1 h2 {
+    margin: 0;
+    flex: 1 1 auto;
+    min-width: min(100%, 350px);
+    max-width: 954px;
+    font-family: var(--newfraser-book, "synthese-book", "Lato-Regular", sans-serif);
+    font-size: 32px;
+    font-weight: 350;
+    line-height: 48px;
+    letter-spacing: -1px;
+    text-align: left;
+    color: #fff;
+  }
+  
+  .contact-us.block.contact-us-v1 h2 strong {
+    font-weight: 350;
+  }
+  
+  /* CTA — AEM banner-btn-white */
+  .contact-us.block.contact-us-v1 p {
+    margin: 0;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    align-self: center;
+  }
+  
+  .contact-us.block.contact-us-v1 p a {
+    display: inline-block;
+    box-sizing: border-box;
+    min-width: 192px;
+    max-width: 194px;
+    padding: 14px 24px;
+    font-family: var(--newfraser-book, "synthese-book", sans-serif);
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 24px;
+    text-align: center;
+    text-decoration: none;
+    color: #ab2328 !important;
+    background-color: #fff;
+    border: none;
+    border-radius: 0;
+  }
+  
+  .contact-us.block.contact-us-v1 p a:hover,
+  .contact-us.block.contact-us-v1 p a:focus {
+    color: #ab2328 !important;
+    background-color: #fff;
+    text-decoration: none;
+  }
+  
+  /* Mobile */
+  @media (max-width: 767px) {
+    .contact-us.block.contact-us-v1.contact-us-supergraphics-v1::after {
+      background-image: url("./contactussupmobile.svg");
+      background-position: bottom left;
+      background-size: 100%;
+    }
+  
+    .contact-us.block.contact-us-v1 > div {
+      padding: 56px 15px;
+    }
+  
+    .contact-us.block.contact-us-v1 > div > div {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 32px;
+    }
+  
+    .contact-us.block.contact-us-v1 h2 {
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      line-height: 40px;
+    }
+  
+    .contact-us.block.contact-us-v1 p {
+      width: 100%;
+      align-self: stretch;
+    }
+  
+    .contact-us.block.contact-us-v1 p a {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+    }
+  }
+  
+  /* Tablet */
+  @media screen and (min-width: 768px) and (max-width: 1024px) {
+    .contact-us.block.contact-us-v1 > div {
+      max-width: 90%;
+    }
+  
+    .contact-us.block.contact-us-v1 > div > div {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .contact-us.block.contact-us-v1 h2 {
+      width: 100%;
+      max-width: none;
+    }
+  }
+  
+  @media (min-width: 1360px) {
+    .contact-us.block.contact-us-v1 > div {
+      width: var(--content-width-lg, 1280px);
+    }
+  }

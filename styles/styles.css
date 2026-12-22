@@ -18,6 +18,8 @@
   --text-color: #131313;
   --link-color: #3b63fb;
   --link-hover-color: #1d3ecf;
+  --red-color: #ed1c24;
+  --content-width-lg: 1280px;
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -330,6 +332,16 @@ main .section.carousel-container {
 }
 
 main .section.carousel-container > div {
+  max-width: unset;
+  padding: 0;
+}
+
+main .section.home-banner-video-container {
+  margin: 0;
+  padding: 0;
+}
+
+main .section.home-banner-video-container > div {
   max-width: unset;
   padding: 0;
 }
